@@ -5,6 +5,9 @@ Buscador de números de parte por sistema, con pestañas y despieces interactivo
 | Modelo | Serie | Archivo sin conexión |
 |---|---|---|
 | 980E-5 | A50108 (AFE75-AG) | `980e-5/Buscador_Repuestos_980E-5.html` |
+| 930E-4SE | A31795, A31802 a A31806 (AFE62-BC) | `930e-4/Buscador_Repuestos_930E-4SE.html` |
+
+Versión web: https://gcm0909-sudo.github.io/repuestos-komatsu/
 
 ## Uso
 
