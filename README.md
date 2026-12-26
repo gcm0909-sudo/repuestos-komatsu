@@ -1,10 +1,10 @@
 # Buscador de repuestos
 
-Buscador de números de parte por sistema, con pestañas y despieces interactivos. Cada modelo es un solo HTML que funciona sin internet.
+Buscador de números de parte por sistema, con pestañas y despieces interactivos. Cada modelo tiene una versión web y un archivo único que funciona sin internet.
 
-| Modelo | Serie | Archivo |
+| Modelo | Serie | Archivo sin conexión |
 |---|---|---|
-| 980E-5 | A50108 (AFE75-AG) | `980e-5/index.html` |
+| 980E-5 | A50108 (AFE75-AG) | `980e-5/Buscador_Repuestos_980E-5.html` |
 
 ## Uso
 
