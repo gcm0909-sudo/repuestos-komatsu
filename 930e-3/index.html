@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="es"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Buscador de repuestos 930E-3</title>
+<meta name="robots" content="noindex">
+<style>
+:root{color-scheme:light dark;--bg:light-dark(#fff,#17181b);--ink:light-dark(#16171a,#eeeef0);--soft:light-dark(#5a5c63,#a9abb3);--line:light-dark(#d9d9d6,#36383e);--fill:light-dark(#f3f2ee,#222429);--y:#ffc726;--on:#16171a;--b:light-dark(#1b2bd0,#9aa6ff);--sel:light-dark(#fff0c2,#4a3c10)}
+*{box-sizing:border-box;min-width:0}
+[hidden]{display:none!important}
+body{margin:0;background:var(--bg);color:var(--ink);font:15px/1.4 "Segoe UI",Roboto,Helvetica,Arial,sans-serif;overflow-x:clip}
+h1,h2,h3,.tab b{font-family:Bahnschrift,"DIN Alternate","Roboto Condensed","Arial Narrow","Segoe UI",sans-serif}
+button,input{font:inherit;color:inherit}button{cursor:pointer;background:none;border:0;text-align:start}
+:focus-visible{outline:3px solid var(--b);outline-offset:-2px}
+.np{font-weight:700;font-variant-numeric:tabular-nums;white-space:nowrap}
+mark{background:var(--y);color:var(--on);border-radius:2px}
+@media (prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+
+header{background:var(--y);color:var(--on);padding:14px 20px 0}
+.top{display:flex;gap:8px 28px;align-items:center;flex-wrap:wrap}
+h1{font-size:30px;line-height:1.05;margin:0}
+.top a{color:inherit;font-weight:700}.top p{margin:3px 0 0;font-size:14px}
+.find{flex:1 1 340px;position:relative}
+.find input{width:100%;height:50px;border:2px solid var(--on);border-radius:6px;background:#fff;color:var(--on);font-size:18px;padding:0 48px 0 14px}
+.find input::placeholder{color:#66686e}
+#clr{position:absolute;right:3px;top:3px;width:44px;height:44px;font-size:24px;text-align:center;color:var(--on)}
+#tabs{display:flex;flex-wrap:wrap;gap:4px;padding:12px 0 0}
+.tab{display:flex;align-items:center;gap:7px;min-height:38px;padding:4px 11px;border-radius:6px 6px 0 0;background:#ffdc78;color:var(--on);font-size:14px;white-space:nowrap}
+.tab:hover{background:#ffe9a8}.tab[aria-selected=true]{background:var(--on);color:#fff}
+.tab i{font-style:normal;font-size:13px;background:#fff;color:var(--on);border-radius:9px;padding:0 7px}
+.tab.z{opacity:.55}
+
+main{display:grid;grid-template-columns:370px minmax(0,1fr)}
+#list{border-inline-end:1px solid var(--line);overflow-y:auto}
+#lh{padding:12px 16px 10px;position:sticky;top:0;background:var(--bg);border-bottom:1px solid var(--line);z-index:2}
+#lh h2{font-size:19px;margin:0;line-height:1.2}#lh p{margin:2px 0 0;color:var(--soft);font-size:14px}
+.sys{font-size:14px;font-weight:700;padding:12px 16px 6px;margin:0;background:var(--fill)}
+.lam{display:grid;grid-template-columns:1fr auto;gap:0 10px;width:100%;padding:9px 16px;min-height:44px;border-bottom:1px solid var(--line)}
+.lam:hover,.use:hover{background:var(--fill)}.lam[aria-current=true],.use[aria-current=true]{background:var(--sel)}
+.lam small,.use small{color:var(--soft);font-size:13px}
+.part{border-bottom:1px solid var(--line);padding:10px 0 6px}
+.part>div{padding:0 16px;display:flex;gap:10px;align-items:start}.part>div>span{flex:1}
+.part .np{font-size:17px;display:block}
+.use{display:grid;grid-template-columns:1fr auto;gap:0 10px;width:100%;padding:7px 16px;min-height:40px;font-size:14px}
+.cp{border:1px solid var(--line);border-radius:5px;padding:5px 10px;font-size:13px;min-height:34px;white-space:nowrap}.cp:hover{border-color:var(--ink)}
+.more{display:block;width:100%;padding:14px 16px;font-weight:700;color:var(--b)}
+.none{padding:22px 16px;color:var(--soft)}
+
+#sheet{display:flex;flex-direction:column}
+#sh{display:flex;gap:8px 14px;align-items:center;flex-wrap:wrap;padding:10px 18px;border-bottom:1px solid var(--line)}
+#sh>div:first-of-type{flex:1 1 260px}
+#sh h2{font-size:23px;line-height:1.1;margin:0}#sh p{margin:3px 0 0;color:var(--soft);font-size:14px}
+.btn{border:1px solid var(--line);border-radius:6px;min-width:44px;min-height:44px;padding:0 13px;text-align:center;background:var(--bg)}.btn:hover{border-color:var(--ink)}.btn:disabled{opacity:.35;cursor:default}
+.nav{display:flex;gap:6px}
+#back{display:none}
+#body{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);flex:1;min-height:0}
+#draw{position:relative;border-inline-end:1px solid var(--line);display:flex;flex-direction:column}
+#view{overflow:auto;flex:1;background:#fff;cursor:grab}#view.drag{cursor:grabbing;user-select:none}
+#pic{position:relative;margin:0 auto}#pic img{display:block;width:100%;height:auto;pointer-events:none}
+.hot{position:absolute;width:3.9%;aspect-ratio:1;transform:translate(-50%,-50%);border-radius:50%;padding:0}
+.hot:hover{background:#1b2bd033}
+.hot.on{background:#ffc72688;box-shadow:0 0 0 3px #e02d1b;mix-blend-mode:multiply}
+#zoom{display:flex;gap:6px;justify-content:center;padding:7px;border-top:1px solid var(--line)}
+#tab{overflow:auto}
+table{width:100%;border-collapse:collapse}
+th{position:sticky;top:0;background:var(--fill);text-align:start;font-size:13px;padding:8px 6px;z-index:1}
+td{padding:7px 6px;border-bottom:1px solid var(--line);vertical-align:top}
+th:first-child,td:first-child{padding-inline-start:14px;width:46px;color:var(--b);font-weight:700}
+tr[data-r]{cursor:pointer}tr[data-r]:hover{background:var(--fill)}tr.on,tr.on:hover{background:var(--sel)}
+td .cp{padding:2px 8px;min-height:30px}td.q{white-space:nowrap}td.q small{white-space:normal;font-size:13px}
+td.sub{padding-inline-start:20px}
+.go{color:var(--b);text-decoration:underline;padding:0;font-size:14px;display:block}
+.note td{color:var(--soft);font-size:14px;font-weight:400}
+.also{font-size:14px;background:var(--sel)}.also td{padding-top:0}.also td:first-child{color:inherit}
+#toast{position:fixed;left:50%;bottom:24px;transform:translateX(-50%);background:#16171a;color:#fff;padding:10px 18px;border-radius:6px;z-index:9;border:1px solid #666}
+
+@media(min-width:1000px){body{height:100dvh;display:flex;flex-direction:column}main{flex:1;min-height:0}#list,#sheet,#draw,#tab,#view{min-height:0}#body{grid-template-rows:minmax(0,1fr)}}
+@media(min-width:1000px) and (max-width:1320px){main{grid-template-columns:310px minmax(0,1fr)}}
+@media(max-width:999px){
+ main{display:block}#list{border:0}#lh{position:static}
+ body.sheet #list,body:not(.sheet) #sheet{display:none}#back{display:block}
+ #view{max-height:78vh}}
+@media(max-width:760px){
+ header{padding:12px 14px 0}h1{font-size:25px}.find{flex-basis:100%}
+ #tabs{flex-wrap:nowrap;overflow-x:auto;margin:0 -14px;padding-inline:14px}.tab{flex:none;min-height:44px}
+ #body{display:block}#draw{border:0;border-bottom:1px solid var(--line)}#view{max-height:62vh}#sh{padding:10px 14px}#tab{overflow:visible}th{position:static}table{font-size:13px}td,th{padding-inline:4px}td .cp{padding:2px 6px;font-size:13px}th:first-child,td:first-child{width:36px}}
+</style></head><body>
+<header>
+ <div class="top">
+  <div><h1>Repuestos 930E-3</h1><p>AFE52-AU, series A30445 a A30449, A30451 y A30459 a A30461, equipos G120-G130, Codelco Gaby. <a href="../">Cambiar de modelo</a></p></div>
+  <div class="find"><input id="q" type="search" autocomplete="off" spellcheck="false" aria-label="Buscar repuesto" placeholder="N° de parte o descripción: WB25, manguera, filter…"><button id="clr" aria-label="Borrar búsqueda" hidden>×</button></div>
+ </div>
+ <div id="tabs" role="tablist" aria-label="Sistemas"></div>
+</header>
+<main>
+ <section id="list" aria-label="Resultados"><div id="lh"><h2></h2><p></p></div><div id="lb"><p class="none">Cargando el catálogo…</p></div></section>
+ <section id="sheet" aria-label="Lámina">
+  <div id="sh"><button class="btn" id="back">Volver a la lista</button><div><h2></h2><p></p></div><div class="nav"><button class="btn" id="prev">Anterior</button><button class="btn" id="next">Siguiente</button></div></div>
+  <div id="body">
+   <div id="draw"><div id="view"><div id="pic"><img alt="" width="1133" height="1559"><div id="hots"></div></div></div>
+    <div id="zoom"><button class="btn" id="zo" aria-label="Alejar">−</button><button class="btn" id="zf">Ajustar</button><button class="btn" id="zi" aria-label="Acercar">+</button></div></div>
+   <div id="tab"><table><thead><tr><th>Ítem</th><th>N° de parte</th><th>Descripción</th><th>Cant.</th><th></th></tr></thead><tbody></tbody></table></div>
+  </div>
+ </section>
+</main>
+<div id="toast" role="status" hidden></div>
+<script>
+(async()=>{
+// S: sistemas [letra, español, inglés]. L: láminas {p pág., f pág. PDF, r ref, s sistema, t título, h hoja, a N° conjunto, x filas, g globos}
+// fila: [ítem, NP, descripción, cantidad, unidad, página índice, nivel, esNota]
+const S=[["A", "Chasis y plataformas", "FRAME GROUP"], ["B", "Refrigeración", "COOLING SYSTEM"], ["C", "Motor", "ENGINE GROUP"], ["D", "Ruedas y frenos del.", "FRONT WHEEL & BRAKE GROUP"], ["E", "Ruedas y frenos tras.", "REAR WHEEL & BRAKE GROUP"], ["F", "Dirección", "STEERING SYSTEM"], ["G", "Cabina", "CAB GROUP"], ["H", "Tolva", "BODY GROUP"], ["I", "Potencia eléctrica", "ELECTRIC POWER COMPONENTS & WIRING GROUP"], ["J", "Tuberías de plataforma", "DECK PIPING GROUP"], ["K", "Monitoreo VHMS", "VEHICLE HEALTH MONITORING SYSTEM"], ["L", "Combustible", "FUEL SYSTEM"], ["M", "Eléctrico", "ELECTRICAL SYSTEM"], ["N", "Hidráulico", "HYDRAULIC SYSTEM"], ["O", "Opciones y varios", "OPTIONS & MISCELLANEOUS GROUP"], ["P", "Control", "CONTROL GROUP"], ["R", "Alternador", "ALTERNATOR GROUP"], ["S", "Parrillas de retardo", "RETARDER GRID GROUP"], ["T", "Motor de rueda", "WHEEL MOTOR GROUP"]];
+let L;try{const a=await fetch('laminas.json');if(!a.ok)throw 0;L=await a.json()}catch(e){document.querySelector('#lb').innerHTML='<p class="none">No se pudo cargar el catálogo. Revisa la conexión y recarga la página.</p>';return}
+const $=s=>document.querySelector(s),esc=s=>String(s).replace(/[&<>"']/g,c=>'&#'+c.charCodeAt(0)+';');
+const plain=s=>s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f]/g,'').replace(/[“”″]/g,'"'),sq=s=>plain(s).replace(/[^a-z0-9]/g,'');
+// Español de taller → términos del catálogo
+const ES={perno:'capscrew bolt stud',pernos:'capscrew bolt stud',tornillo:'screw capscrew',tornillos:'screw capscrew',esparrago:'stud',tuerca:'nut locknut',tuercas:'nut locknut',contratuerca:'jam locknut',golilla:'washer lockwasher',golillas:'washer lockwasher',arandela:'washer lockwasher',arandelas:'washer lockwasher',presion:'lockwasher pressure',abrazadera:'clamp',abrazaderas:'clamp',manguera:'hose',mangueras:'hose',soporte:'bracket support mount',conector:'connector fitting',fitting:'fitting',codo:'elbow',reduccion:'reducer',adaptador:'adapter',niple:'nipple',brida:'flange',flange:'flange',placa:'plate',plancha:'plate sheet',tapon:'plug',tapa:'cover cap',cubierta:'cover',espaciador:'spacer',separador:'spacer',arnes:'harness',cable:'cable',cableado:'wiring harness',tubo:'tube pipe',tuberia:'tube pipe piping',sello:'seal',sellos:'seal',oring:'o-ring',empaquetadura:'gasket packing',junta:'gasket',interruptor:'switch',barra:'bar rod',varilla:'rod',calcomania:'decal label',adhesivo:'decal',etiqueta:'label tag decal',valvula:'valve',pasador:'pin rollpin',chaveta:'cotter key',rodamiento:'bearing',cojinete:'bearing bushing',buje:'bushing',aislante:'insulation insulator',aislador:'insulator isolator',resorte:'spring',baranda:'handrail',pasamanos:'handrail',reten:'retainer seal',laina:'shim',lainas:'shim',carcasa:'housing',panel:'panel',acoplamiento:'coupling',manga:'sleeve',piston:'piston',fusible:'fuse',resistencia:'resistor',puerta:'door',ducto:'duct',sensor:'sensor',clip:'clip',correa:'belt strap',modulo:'module',bloque:'block',luz:'light lamp headlight',luces:'light lamp headlight',foco:'light headlight',faro:'headlight light',marco:'frame',elemento:'element',carrier:'carrier',engranaje:'gear',pinon:'pinion gear',disco:'disc',contrapeso:'weight',bola:'ball',manifold:'manifold',estanque:'tank',tanque:'tank',vidrio:'glass',parabrisas:'windshield glass',manilla:'handle',asiento:'seat',bobina:'coil',manometro:'gauge',indicador:'gauge indicator',piso:'floor',cuerpo:'body',caja:'box',bateria:'battery',baterias:'battery',capacitor:'capacitor',condensador:'capacitor condenser',rele:'relay',diodo:'diode',eje:'shaft axle',filtro:'filter',filtros:'filter',aire:'air',aceite:'oil',agua:'water coolant',combustible:'fuel',petroleo:'fuel',refrigerante:'coolant',escobilla:'brush wiper',escobillas:'brush wiper',carbon:'brush',limpiaparabrisas:'wiper',suspension:'suspension',inyector:'injector',bocina:'horn',cadena:'chain',freno:'brake',frenos:'brake',ventilador:'fan blower',motor:'motor engine',alternador:'alternator',bomba:'pump',cilindro:'cylinder',levante:'hoist',direccion:'steering',rueda:'wheel',ruedas:'wheel',llanta:'rim',neumatico:'tire',escala:'ladder',escalera:'ladder',espejo:'mirror',cinturon:'belt',calefactor:'heater',calefaccion:'heater',compresor:'compressor',acumulador:'accumulator',solenoide:'solenoid',antena:'antenna',radiador:'radiator',escape:'exhaust',tolva:'body dump',pedal:'pedal',palanca:'lever',herramienta:'tool',herramientas:'tool',kit:'kit',ventana:'window',embrague:'clutch',baliza:'beacon',cabina:'cab',guardafango:'mud fender',guardafangos:'mud fender',protector:'guard shield',trasero:'rear',trasera:'rear',delantero:'front',delantera:'front',izquierdo:'lh',izquierda:'lh',derecho:'rh',derecha:'rh',superior:'upper top',inferior:'lower bottom',interior:'inner internal',exterior:'outer external',reparacion:'repair',emergencia:'emergency',techo:'roof',grasa:'grease',transmision:'transmission',camara:'camera',extintor:'extinguisher',conjunto:'assembly',puesta:'ground',parrilla:'grid grille',parrillas:'grid grille',retardo:'retarding retard',planetario:'planetary',tierra:'ground',rotor:'rotor',estator:'stator'};
+const STOP=new Set('de del la el las los para con y en a'.split(' '));
+L.forEach((l,i)=>{l.i=i;l.k=plain(l.t+' '+l.a+' ref '+l.r);l.n=sq(l.a)});
+const at=new Map(L.map(l=>[l.p,l])),P=new Map();
+for(const l of L)l.x.forEach((r,j)=>{if(!r[1]||r[7])return;let p=P.get(r[1]);if(!p)P.set(r[1],p={np:r[1],n:sq(r[1]),d:[],u:[]});if(!p.d.includes(r[2]))p.d.push(r[2]);p.u.push([l,j])});
+for(const p of P.values())p.k=plain(p.d.join(' | '));
+let sys=S[0][0],cur=null,sel=-1,lim=60,z=1,hits=null,lams=null,terms=[];
+
+function match(q){
+ const all=sq(q);terms=[];
+ const T=plain(q).split(/\s+/).filter(w=>w&&!STOP.has(w)).map(w=>{const alt=ES[w];if(alt)terms.push(...alt.split(' '));terms.push(w);
+  return {w,n:sq(w),re:alt&&new RegExp('(^|[^a-z])('+alt.replace(/ /g,'|')+')')}});
+ const words=(k,n)=>T.length&&T.every(t=>one(t,k,n));
+ const one=(t,k,n)=>k.includes(t.w)||(t.re&&t.re.test(k))||(t.n.length>1&&/\d/.test(t.n)&&n.includes(t.n));
+ // último nivel: parte de las palabras está en la pieza y el resto en el título de su lámina
+ const mix=p=>{if(T.length<2)return false;const rest=T.filter(t=>!one(t,p.k,p.n));if(rest.length===T.length)return false;const u=p.u.filter(u=>rest.every(t=>one(t,u[0].k,u[0].n)));if(!u.length)return false;p.v=u;return true};
+ for(const p of P.values())p.v=p.u;
+ hits=[...P.values()].map(p=>({p,s:p.n===all?0:all.length>1&&p.n.startsWith(all)?1:all.length>2&&p.n.includes(all)?2:words(p.k,p.n)?3:mix(p)?4:9})).filter(h=>h.s<9).sort((a,b)=>a.s-b.s||b.p.u.length-a.p.u.length||(a.p.np<b.p.np?-1:1)).map(h=>h.p);
+ lams=L.filter(l=>words(l.k,l.n)||(all.length>3&&l.n.includes(all)));
+}
+function hi(s){if(!hits)return esc(s);const t=terms.filter(w=>w.length>1).map(w=>w.replace(/[.*+?^${}()|[\]\\]/g,'\\$&')).sort((a,b)=>b.length-a.length);if(!t.length)return esc(s);
+ return s.split(new RegExp('('+t.join('|')+')','i')).map((x,i)=>i%2?'<mark>'+esc(x)+'</mark>':esc(x)).join('')}
+const inS=l=>sys==='*'||l.s===sys,sn=c=>S.find(s=>s[0]===c);
+const lamB=l=>`<button class="lam" data-p="${l.p}" aria-current="${l===cur}"><span>${hi(l.t)}</span><small>pág. ${l.p}</small>${l.h||l.a?`<small>${l.h?'hoja '+l.h:''}${l.h&&l.a?', ':''}${esc(l.a)}</small>`:''}</button>`;
+
+function tabs(){
+ const n=c=>{if(!hits)return '';const k=hits.filter(p=>p.v.some(u=>c==='*'||u[0].s===c)).length+lams.filter(l=>c==='*'||l.s===c).length;return k};
+ $('#tabs').innerHTML=[['*','Todos'],...S].map(([c,e])=>{const k=n(c);return `<button class="tab${k===0?' z':''}" role="tab" data-s="${c}" aria-selected="${c===sys}">${c==='*'?'':`<b>${c}</b>`}${e}${k===''?'':`<i>${k}</i>`}</button>`}).join('');
+}
+function list(){
+ const T=$('#lh h2'),C=$('#lh p'),B=$('#lb'),name=sys==='*'?'Todos los sistemas':sn(sys)[1];
+ if(!hits){
+  const A=L.filter(inS);T.textContent=name;C.textContent=(sys==='*'?'':sn(sys)[2]+', ')+A.length+' láminas';
+  B.innerHTML=sys==='*'?S.map(s=>`<h3 class="sys">${s[0]} ${s[1]}</h3>`+L.filter(l=>l.s===s[0]).map(lamB).join('')).join(''):A.map(lamB).join('');return}
+ const H=hits.filter(p=>p.v.some(u=>inS(u[0]))),M=lams.filter(inS);
+ T.textContent=H.length+(H.length===1?' repuesto':' repuestos')+(M.length?` y ${M.length} ${M.length===1?'lámina':'láminas'}`:'');C.textContent='En: '+name;
+ if(!H.length&&!M.length){const o=hits.length+lams.length;B.innerHTML=o?`<p class="none">Nada en este sistema, pero sí en otros.</p><button class="more" data-all>Ver los ${o} resultados en todos los sistemas</button>`:'<p class="none">Sin resultados. Prueba con menos palabras, con el término en inglés o con una parte del número.</p>';return}
+ const parts=H.slice(0,lim).map(p=>{const U=p.v.filter(u=>inS(u[0])),V=p.open?U:U.slice(0,3);
+  return `<div class="part"><div><span><span class="np">${mnp(p.np)}</span>${p.d.map(hi).join('<br>')}</span><button class="cp" data-c="${esc(p.np)}">Copiar</button></div>`+V.map(([l,j])=>`<button class="use" data-p="${l.p}" data-j="${j}" aria-current="${l===cur&&j===sel}"><span>${l.s} ${esc(l.t)} ${esc(l.h)}</span><small>pág. ${l.p}</small><small>${l.x[j][0]?'ítem '+esc(l.x[j][0]):'componente'}${l.x[j][3]?', cant. '+esc(l.x[j][3]):''}</small></button>`).join('')+(U.length>V.length?`<button class="more" data-o="${esc(p.np)}">Ver ${U.length-3} ${U.length===4?'ubicación':'ubicaciones'} más</button>`:'')+'</div>'}).join('')+(H.length>lim?`<button class="more" data-more>Mostrar más (${H.length-lim} restantes)</button>`:'');
+ const lm=M.length?`<h3 class="sys">Láminas</h3>`+M.slice(0,30).map(lamB).join('')+(M.length>30?`<p class="none">y ${M.length-30} láminas más; agrega otra palabra para acotar.</p>`:''):'';
+ B.innerHTML=(H.length?`<h3 class="sys">Repuestos</h3>`+parts:'')+lm;
+}
+function mnp(s){const q=sq($('#q').value);if(!q||q.length<2)return esc(s);let n=sq(s).indexOf(q);if(n<0)return esc(s);let o='',k=0;for(const c of s){const a=/[a-z0-9]/i.test(c),i=k;if(a)k++;const on=a?i>=n&&i<n+q.length:k>n&&k<n+q.length;o+=on?'<mark>'+esc(c)+'</mark>':esc(c)}return o.replace(/<\/mark><mark>/g,'')}
+
+function open(l,j=-1,push=true){
+ const same=l===cur;cur=l;sel=j;document.body.classList.add('sheet');
+ $('#sh h2').textContent=l.t;$('#sh p').textContent=[l.h&&'Hoja '+l.h,l.a&&'conjunto '+l.a,l.s+' '+sn(l.s)[1],'pág. '+l.p+' (PDF '+l.f+')','ref. '+l.r].filter(Boolean).join(', ');
+ $('#prev').disabled=!l.i;$('#next').disabled=l.i===L.length-1;
+ if(!same){
+  draw(l);$('#pic img').alt='Despiece: '+l.t;
+  $('#hots').innerHTML=l.g.map(g=>{const r=l.x.find(r=>r[0]===String(g[0]));return `<button class="hot" data-g="${g[0]}" style="left:${g[1]}%;top:${g[2]}%" title="${esc(r?g[0]+': '+r[1]+' '+r[2]:g[0])}" aria-label="Ítem ${g[0]}"></button>`}).join('');
+  fit();$('#tab').scrollTop=0}
+ rows();mark();
+ if(push){try{history.replaceState(null,'','#p'+l.p)}catch(e){}}
+ list();
+ if(innerWidth<1000&&!same)scrollTo(0,$('#sheet').offsetTop);
+}
+// Los dibujos vienen en paquetes d0.json, d1.json… de 14 láminas cada uno
+const PK={};
+async function draw(l){
+ const im=$('#pic img'),k=Math.floor(l.i/14);im.removeAttribute('src');
+ try{const a=await(PK[k]??=fetch('d'+k+'.json').then(r=>{if(!r.ok)throw 0;return r.json()}));if(l===cur)im.src='data:image/webp;base64,'+a.find(x=>x.p===l.p).b}
+ catch(e){delete PK[k];if(l===cur)toast('No se pudo cargar el dibujo. Revisa la conexión y ábrelo de nuevo.')}
+}
+const par=j=>{while(j>=0&&!cur.x[j][0])j--;return j};
+function rows(){
+ $('#tab tbody').innerHTML=cur.x.map((r,j)=>{
+  if(r[7])return `<tr class="note"><td></td><td colspan="4">${esc(r[2])}</td></tr>`;
+  const on=j===sel;let h=`<tr data-r="${j}" class="${on?'on':''}"><td>${esc(r[0])}</td><td class="${r[0]?'':'sub'}"><span class="np">${r[1]?esc(r[1]):'<small>sin N°</small>'}</span></td><td>${'\u2003'.repeat(r[6])}${esc(r[2])}${r[5]&&at.has(r[5])?`<button class="go" data-p="${r[5]}">Ver lámina pág. ${r[5]}</button>`:''}</td><td class="q">${esc(r[3])}${r[4]?'<small>según se requiera</small>':''}</td><td>${r[1]?`<button class="cp" data-c="${esc(r[1])}">Copiar</button>`:''}</td></tr>`;
+  if(on&&r[1]){const U=P.get(r[1]).u.filter(u=>u[0]!==cur);if(U.length)h+=`<tr class="also"><td></td><td colspan="4">También en ${U.length} ${U.length===1?'ubicación':'ubicaciones'}: ${U.slice(0,4).map(u=>`<button class="go" data-p="${u[0].p}" data-j="${u[1]}">${u[0].s} ${esc((u[0].t+' '+u[0].h).trim())}, pág. ${u[0].p}</button>`).join('')}${U.length>4?`<button class="go" data-w="${esc(r[1])}">Ver todas</button>`:''}</td></tr>`}
+  return h}).join('');
+}
+function mark(){
+ const it=sel<0?null:cur.x[par(sel)]?.[0];let f=null;
+ for(const b of document.querySelectorAll('.hot')){const on=b.dataset.g===it;b.classList.toggle('on',on);if(on&&!f)f=b}
+ const v=$('#view');if(f){v.scrollTop=f.offsetTop-v.clientHeight/2;v.scrollLeft=f.offsetLeft-v.clientWidth/2}
+ const tr=$('tr.on'),t=$('#tab');if(tr&&innerWidth>760){const a=tr.offsetTop,b=t.scrollTop;if(a<b+40||a>b+t.clientHeight-90)t.scrollTop=a-t.clientHeight/3}
+}
+let base=400;
+function fit(){const v=$('#view');z=1;const h=innerWidth>=1000?v.clientHeight:innerHeight*.6;base=Math.max(260,Math.min(v.clientWidth,h*1133/1559));size()}
+function size(){$('#pic').style.width=base*z+'px'}
+function zoom(k){const v=$('#view'),cx=(v.scrollLeft+v.clientWidth/2)/v.scrollWidth,cy=(v.scrollTop+v.clientHeight/2)/v.scrollHeight;z=Math.min(6,Math.max(1,z*k));size();v.scrollLeft=cx*v.scrollWidth-v.clientWidth/2;v.scrollTop=cy*v.scrollHeight-v.clientHeight/2}
+let tt;function toast(s){const t=$('#toast');t.textContent=s;t.hidden=false;clearTimeout(tt);tt=setTimeout(()=>t.hidden=true,1800)}
+async function copy(s){let ok=true;try{await navigator.clipboard.writeText(s)}catch(e){const a=document.createElement('textarea');a.value=s;document.body.append(a);a.select();ok=document.execCommand('copy');a.remove()}toast(ok?'Copiado: '+s:'No se pudo copiar. N° de parte: '+s)}
+function search(home=true){const q=$('#q').value.trim();$('#clr').hidden=!q;lim=60;for(const p of P.values())p.open=false;
+ if(q){if(!hits)sys='*';match(q);if(home)document.body.classList.remove('sheet')}else{hits=lams=null;terms=[];if(sys==='*'&&cur)sys=cur.s}
+ tabs();list();$('#list').scrollTop=0}
+
+let deb;$('#q').oninput=()=>{clearTimeout(deb);deb=setTimeout(search,120)};
+$('#clr').onclick=()=>{$('#q').value='';search();$('#q').focus()};
+$('#tabs').onclick=e=>{const b=e.target.closest('[data-s]');if(!b)return;const x=$('#tabs').scrollLeft;sys=b.dataset.s;lim=60;tabs();$('#tabs').scrollLeft=x;document.body.classList.remove('sheet');list();$('#list').scrollTop=0;
+ if(!hits&&sys!=='*'&&innerWidth>=1000)open(L.find(inS))};
+document.addEventListener('click',e=>{
+ const c=e.target.closest('[data-c]');if(c)return copy(c.dataset.c);
+ const w=e.target.closest('[data-w]');if(w){$('#q').value=w.dataset.w;hits=null;search();P.get(w.dataset.w).open=true;list();return}
+ const o=e.target.closest('[data-o]');if(o){P.get(o.dataset.o).open=true;return list()}
+ if(e.target.closest('[data-more]')){lim+=60;return list()}
+ if(e.target.closest('[data-all]')){sys='*';tabs();return list()}
+ const p=e.target.closest('[data-p]');if(p){const l=at.get(p.dataset.p);if(!hits&&sys!=='*'&&l.s!==sys){sys=l.s;tabs()}return open(l,p.dataset.j===undefined?-1:+p.dataset.j)}
+ const g=e.target.closest('[data-g]');if(g){if(moved)return;const j=cur.x.findIndex(r=>r[0]===g.dataset.g);if(j>=0)open(cur,j);return}
+ const r=e.target.closest('[data-r]');if(r)open(cur,+r.dataset.r===sel?-1:+r.dataset.r);
+});
+const step=d=>{const l=L[cur.i+d];if(!l)return;if(!hits&&sys!=='*'&&l.s!==sys){sys=l.s;tabs()}open(l);$('.lam[aria-current=true]')?.scrollIntoView({block:'nearest'})};
+$('#prev').onclick=()=>step(-1);$('#next').onclick=()=>step(1);
+$('#back').onclick=()=>{document.body.classList.remove('sheet');$('[aria-current=true]')?.scrollIntoView({block:'center'})};
+$('#zi').onclick=()=>zoom(1.4);$('#zo').onclick=()=>zoom(1/1.4);$('#zf').onclick=fit;
+const v=$('#view');let d=null,moved=false;
+v.onwheel=e=>{if(e.ctrlKey){e.preventDefault();zoom(e.deltaY<0?1.15:1/1.15)}};
+v.onpointerdown=e=>{moved=false;if(e.pointerType==='mouse'&&e.button===0)d=[e.clientX,e.clientY,v.scrollLeft,v.scrollTop]};
+addEventListener('pointermove',e=>{if(!d)return;const a=e.clientX-d[0],b=e.clientY-d[1];if(Math.abs(a)+Math.abs(b)>5){moved=true;v.classList.add('drag');v.scrollLeft=d[2]-a;v.scrollTop=d[3]-b}});
+addEventListener('pointerup',()=>{d=null;v.classList.remove('drag')});
+addEventListener('keydown',e=>{const t=document.activeElement===$('#q');if(e.key==='/'&&!t){e.preventDefault();$('#q').focus();$('#q').select()}if(e.key==='Escape'&&t&&$('#q').value)$('#clr').click()});
+let rw=innerWidth;addEventListener('resize',()=>{if(innerWidth!==rw&&cur){rw=innerWidth;fit()}});
+addEventListener('hashchange',()=>{const l=at.get(location.hash.slice(2));if(l&&l!==cur){sys=l.s;tabs();open(l,-1,false)}});
+{const l=at.get(location.hash.slice(2));if(l)sys=l.s;tabs();list();if(l||innerWidth>=1000)open(l||L[0],-1,false)}
+})();
+</script>
+</body></html>

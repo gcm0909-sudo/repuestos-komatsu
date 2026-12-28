@@ -6,6 +6,7 @@ Buscador de números de parte por sistema, con pestañas y despieces interactivo
 |---|---|---|
 | 980E-5 | A50108 (AFE75-AG) | `980e-5/Buscador_Repuestos_980E-5.html` |
 | 930E-4SE | A31795, A31802 a A31806 (AFE62-BC) | `930e-4/Buscador_Repuestos_930E-4SE.html` |
+| 930E-3 | A30445 a A30449, A30451, A30459 a A30461 (AFE52-AU) | `930e-3/Buscador_Repuestos_930E-3.html` |
 | HD785-7 | N10001 a N10560 (motor SAA12V140E-3B) | `hd785-7/Buscador_Repuestos_HD785-7.html` |
 
 Versión web: https://gcm0909-sudo.github.io/repuestos-komatsu/
